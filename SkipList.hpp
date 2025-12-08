@@ -30,7 +30,7 @@ private:
         value_type data;
         std::vector<size_type> forward; // индексы, а не указатели
         int level;
-        bool alive = true; // пометка "жив/мёртв"
+        bool alive = true; // "жив или мёртв"
 
         template<typename... Args>
         Node(int lvl, Args&&... args)
@@ -65,7 +65,7 @@ private:
     }
 
     void destroyAll() {
-        nodes_.clear(); // содается новый header при необходимости
+        nodes_.clear(); // создается новый header при необходимости
     }
 
     // добавление узла и возвращение его индекс
@@ -125,7 +125,7 @@ public:
         }
 
         bool operator==(const const_iterator& other) const {
-            return index_ == other.index_; // достаточно сравнить индексы
+            return index_ == other.index_; /* просто сравниваются индексы */
         }
 
         bool operator!=(const const_iterator& other) const {
@@ -155,7 +155,7 @@ public:
         , size_(0)
         , rng_(std::random_device{}())
     {
-        //новый header
+        // ноый header
         header_index_ = emplace_node(MAX_LEVEL, value_type(key_type{}, mapped_type{}));
         Node* header = node_at(header_index_);
         for (int i = 0; i <= MAX_LEVEL; ++i) {
